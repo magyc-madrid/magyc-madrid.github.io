@@ -91,7 +91,7 @@ nav .mini{width:92px;flex:none}
 .chip{font-size:13.5px;padding:4px 12px;border-radius:99px;background:var(--soft);white-space:nowrap}
 .chip.s{background:var(--rosa);color:#fff}
 .dates{list-style:none;padding:0;margin:auto 0 0;border-top:1px solid var(--line);padding-top:14px}
-.dates li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0;flex-wrap:wrap}
+.dates li{display:flex;flex-direction:column;gap:2px;font-size:15px;padding:3px 0}.dates small{font-size:13px;color:var(--mut)}
 .dates time{white-space:nowrap;color:var(--mut)}
 .dates .x{opacity:.55;text-decoration:line-through}
 .serv{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
@@ -346,7 +346,7 @@ const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const fmt=s=>pd(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const past=s=>pd(s)<today;const cap=t=>t.replace(/^./,c=>c.toUpperCase());
 const li=([s,h,f])=>`<li class="${past(s)?'x':''}"><span>${fmt(s).replace(/^./,c=>c.toUpperCase())}</span><time>${h} h${f?' · completa':''}</time></li>`;
-const card=(o,k)=>`<article class="card rv" id="${k}-${o.id}"><span class="who">${o.who||'Taller práctico'}</span><h3 style="margin-top:6px">${o.t}</h3><p class="q">${o.q}</p><div class="chips">${o.w?`<span class="chip s">${o.w}</span>`:''}${o.x?`<span class="chip">${o.x}</span>`:''}${o.p?`<span class="chip">${o.p}</span>`:''}</div><p>${o.d}</p>${o.dt.some(d=>d[0]>=ms)?`<ul class="dates">${o.dt.filter(d=>d[0]>=ms).map(li).join('')}</ul>`:`<p class="dates" style="color:var(--mut)">Próximas fechas: consúltanos.</p>`}</article>`;
+const card=(o,k)=>`<article class="card rv" id="${k}-${o.id}"><span class="who">${o.who||'Taller práctico'}</span><h3 style="margin-top:6px">${o.t}</h3><p class="q">${o.q}</p><div class="chips">${o.w?`<span class="chip s">${o.w}</span>`:''}${o.x?`<span class="chip">${o.x}</span>`:''}${o.p?`<span class="chip">${o.p}</span>`:''}</div><p>${o.d}</p>${(nx=>nx?`<ul class="dates">${li(nx).replace('<span>','<small>Próxima fecha</small><span>')}</ul>`:'')(o.dt.filter(d=>!past(d[0])).sort((a,b)=>a[0].localeCompare(b[0]))[0])}</article>`;
 document.getElementById('courses').innerHTML=C.map(o=>card(o,'c')).join('');
 document.getElementById('workshops').innerHTML=W.map(o=>card(o,'t')).join('');
 
